@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PomoFocus - Stay Productive</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="A premium Pomodoro Focus App to track your focus, analyze tab distractions, and improve productivity using the Pomodoro technique.">
+  <meta name="author" content="Antigravity AI">
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+  
+  <!-- LOGIN CONTAINER (RUSH/2005 AUTHENTICATION) -->
+  <div id="login-container" class="login-wrapper">
+    <div class="login-glass-card">
+      <div class="login-header">
+        <div class="login-logo-ring">
+          <i data-lucide="lock" class="login-logo-icon animate-pulse"></i>
+        </div>
+        <h2>PomoFocus Workspace</h2>
+        <p>Please log in to track your productivity</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group-login">
+          <label for="login-username">Username</label>
+          <div class="input-with-icon">
+            <i data-lucide="user" class="input-icon"></i>
+            <input type="text" id="login-username" placeholder="Enter username" required autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group-login margin-top-1">
+          <label for="login-password">Password</label>
+          <div class="input-with-icon">
+            <i data-lucide="key-round" class="input-icon"></i>
+            <input type="password" id="login-password" placeholder="Enter password" required>
+          </div>
+        </div>
+        <div id="login-error" class="login-error-msg hidden">
+          <i data-lucide="alert-circle" class="error-icon"></i> Incorrect username or password.
+        </div>
+        <button type="submit" class="btn-primary btn-full-width margin-top-1-5">
+          Login Workspace <i data-lucide="chevron-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-container hidden-app">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="logo-area">
+        <i data-lucide="compass" class="logo-icon animate-pulse"></i>
+        <h1>PomoFocus<span class="logo-dot">.</span></h1>
+      </div>
+      <div class="header-controls">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme" title="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+        <button id="settings-btn" class="btn-icon" aria-label="Open Settings" title="Settings">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOTIVATIONAL BANNER -->
+    <section class="banner-section">
+      <div class="quote-card">
+        <i data-lucide="quote" class="quote-bg-icon"></i>
+        <p id="quote-text">"Your focus determines your reality."</p>
+        <span id="quote-author">— Qui-Gon Jinn</span>
+      </div>
+    </section>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="dashboard-grid">
+      
+      <!-- TIMER CARD -->
+      <section class="card timer-card">
+        <div class="timer-header">
+          <div class="mode-pills">
+            <button class="mode-pill active" data-mode="focus">Focus</button>
+            <button class="mode-pill" data-mode="shortBreak">Short Break</button>
+            <button class="mode-pill" data-mode="longBreak">Long Break</button>
+          </div>
+        </div>
+
+        <div class="timer-display-wrapper">
+          <div class="timer-circle-container">
+            <svg class="timer-circle-svg animate-rotate-slow" viewBox="0 0 200 200">
+              <circle class="timer-circle-bg" cx="100" cy="100" r="88"></circle>
+              <circle class="timer-circle-progress" id="timer-progress-ring" cx="100" cy="100" r="88"></circle>
+            </svg>
+            <div class="timer-display-inner">
+              <span id="timer-time">25:00</span>
+              <span id="timer-status">Get Ready!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="btn-start" class="btn-primary">
+            <i data-lucide="play"></i> Start
+          </button>
+          <button id="btn-pause" class="btn-secondary" disabled>
+            <i data-lucide="pause"></i> Pause
+          </button>
+          <button id="btn-reset" class="btn-outline">
+            <i data-lucide="rotate-ccw"></i> Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- ANALYTICS CARDS -->
+      <section class="analytics-section">
+        
+        <!-- STATS HEADER CARD -->
+        <div class="grid-2-col">
+          
+          <!-- FOCUS SCORE CARD -->
+          <div class="card stat-card focus-score-card">
+            <div class="stat-icon-wrapper">
+              <i data-lucide="activity" class="stat-icon purple"></i>
+            </div>
+            <div class="stat-details">
+              <h3>Focus Score</h3>
+              <div class="stat-value-container">
+                <span id="focus-score-value">100%</span>
+              </div>
+              <p class="stat-desc">Based on distraction intervals</p>
+            </div>
+            <div class="mini-progress-container">
+              <div class="mini-progress-bar" id="focus-score-bar" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- SESSIONS CARD -->
+          <div class="card stat-card sessions-card">
+            <div class="stat-icon-wrapper">
+              <i data-lucide="award" class="stat-icon gold"></i>
+            </div>
+            <div class="stat-details">
+              <h3>Sessions Done</h3>
+              <div class="stat-value-container">
+                <span id="completed-sessions-count">0</span>
+                <span class="stat-streak-badge" title="Current Streak">
+                  <i data-lucide="flame"></i> <span id="streak-count">0</span>
+                </span>
+              </div>
+              <p class="stat-desc" id="next-break-countdown">4 focus sessions until long break</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TIME TRACKING DETAILS CARD -->
+        <div class="card stat-card time-tracking-card">
+          <div class="time-header-row">
+            <h3>Focus Distribution</h3>
+            <span class="total-duration-badge" id="total-active-session-time">0m tracked</span>
+          </div>
+          
+          <div class="time-stats-comparison">
+            <div class="time-stat-item">
+              <div class="time-stat-label">
+                <span class="indicator-dot focus-dot"></span>
+                <span>Total Focus Time</span>
+              </div>
+              <span class="time-stat-val" id="total-focus-time-display">00:00</span>
+            </div>
+            <div class="time-stat-item">
+              <div class="time-stat-label">
+                <span class="indicator-dot away-dot"></span>
+                <span>Total Away Time</span>
+              </div>
+              <span class="time-stat-val text-alert" id="total-away-time-display">00:00</span>
+            </div>
+          </div>
+
+          <div class="distribution-bar-container">
+            <div class="distribution-bar focus-bar" id="dist-focus-bar" style="width: 100%;"></div>
+            <div class="distribution-bar away-bar" id="dist-away-bar" style="width: 0%;"></div>
+          </div>
+          <div class="distribution-labels">
+            <span id="dist-focus-pct">100% Focused</span>
+            <span id="dist-away-pct">0% Distracted</span>
+          </div>
+
+          <!-- WEEKLY PROGRESS CHART (BONUS FEATURE) -->
+          <div class="weekly-chart-wrapper">
+            <h4 class="weekly-chart-title">Weekly Activity (Focus Minutes)</h4>
+            <div class="weekly-bar-chart">
+              <div class="chart-bar-col">
+                <div class="chart-bar" style="height: 35%"></div>
+                <span>Mon</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar" style="height: 55%"></div>
+                <span>Tue</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar" style="height: 15%"></div>
+                <span>Wed</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar" style="height: 75%"></div>
+                <span>Thu</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar" style="height: 45%"></div>
+                <span>Fri</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar" style="height: 10%"></div>
+                <span>Sat</span>
+              </div>
+              <div class="chart-bar-col">
+                <div class="chart-bar" style="height: 5%"></div>
+                <span>Sun</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LOG PANEL -->
+        <div class="card log-card">
+          <div class="log-header">
+            <h3><i data-lucide="history"></i> Activity & Distraction Log</h3>
+            <div class="log-actions">
+              <button id="btn-export" class="btn-small-outline" title="Export logs as JSON">
+                <i data-lucide="download"></i> Export Data
+              </button>
+              <button id="btn-clear" class="btn-small-outline text-alert" title="Clear tracking logs">
+                <i data-lucide="trash-2"></i> Reset Logs
+              </button>
+            </div>
+          </div>
+          <div class="log-table-wrapper">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Event</th>
+                  <th>Details</th>
+                  <th>Duration</th>
+                </tr>
+              </thead>
+              <tbody id="log-body">
+                <tr class="empty-log-row">
+                  <td colspan="4" class="text-center text-muted">No logs recorded yet. Start focusing!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-overlay" id="settings-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2><i data-lucide="sliders"></i> Settings Panel</h2>
+          <button id="settings-close" class="btn-icon modal-close-btn" aria-label="Close Settings">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="settings-form">
+            
+            <div class="form-section">
+              <h3>Timer Configuration (Minutes)</h3>
+              <div class="grid-3-col">
+                <div class="form-group">
+                  <label for="input-focus">Focus Session</label>
+                  <input type="number" id="input-focus" name="focus" min="1" max="120" value="25">
+                </div>
+                <div class="form-group">
+                  <label for="input-short-break">Short Break</label>
+                  <input type="number" id="input-short-break" name="shortBreak" min="1" max="60" value="5">
+                </div>
+                <div class="form-group">
+                  <label for="input-long-break">Long Break</label>
+                  <input type="number" id="input-long-break" name="longBreak" min="1" max="120" value="15">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Alerts & Permissions</h3>
+              <div class="form-group-flex">
+                <div class="checkbox-text">
+                  <label for="input-sound">Sound Alerts</label>
+                  <p class="form-desc">Play a notification sound when timers complete</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="input-sound" name="sound" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              
+              <div class="form-group-flex margin-top-1">
+                <div class="checkbox-text">
+                  <label for="input-notifications">System Notifications</label>
+                  <p class="form-desc">Show desktop alert cards on timer milestones</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="input-notifications" name="notifications">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="settings-reset-defaults" class="btn-outline">Reset Defaults</button>
+              <button type="submit" class="btn-primary">Save Settings</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIO ELEMENT FAILSAFE -->
+    <audio id="timer-sound" preload="auto">
+      <source src="assets/notification.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <p>PomoFocus is powered by Vanilla CSS/JS & Visibility API.</p>
+    </footer>
+
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
